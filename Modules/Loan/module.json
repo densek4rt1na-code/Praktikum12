@@ -1,0 +1,11 @@
+{
+    "name": "Loan",
+    "alias": "loan",
+    "description": "Modul Peminjaman (CRUD AJAX dengan fetch() & Upload Bukti)",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Loan\\Providers\\LoanServiceProvider"
+    ],
+    "files": []
+}
