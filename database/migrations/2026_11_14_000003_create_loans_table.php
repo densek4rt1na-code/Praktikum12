@@ -10,13 +10,14 @@ return new class extends Migration
     {
         Schema::create('loans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('nama_peminjam');
-            $table->string('judul_buku');
+            $table->foreignId('book_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->string('nama_peminjam')->nullable();
+            $table->string('judul_buku')->nullable();
             $table->date('tanggal_pinjam');
             $table->date('tanggal_kembali');
             $table->enum('status', ['Dipinjam', 'Dikembalikan'])->default('Dipinjam');
-            $table->string('bukti_file')->nullable(); // path berkas di storage/app/public/bukti
+            $table->string('bukti_file')->nullable();
             $table->timestamps();
         });
     }

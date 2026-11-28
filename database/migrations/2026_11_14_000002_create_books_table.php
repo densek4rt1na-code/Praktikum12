@@ -13,8 +13,8 @@ return new class extends Migration
             $table->string('judul');
             $table->string('penulis');
             $table->string('penerbit');
-            $table->unsignedSmallInteger('tahun_terbit');
-            $table->unsignedInteger('stok')->default(0);
+            $table->integer('tahun_terbit');
+            $table->integer('stok')->default(0);
             $table->timestamps();
         });
     }
